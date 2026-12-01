@@ -1,0 +1,13 @@
+CAstro Cafe — temporary client-preview imagery
+
+The images in assets/images/ are sample stock photos used to preview the site layout. They do not depict Cavistro Café or guarantee that any pictured item is sold by the café. Replace these with approved café photography before launch.
+
+Source pages (Pexels):
+- Café interior, by Yelena: https://www.pexels.com/photo/people-sitting-in-a-cafe-10507830/
+- Milkshake and dessert, by Melike B: https://www.pexels.com/photo/milkshake-and-a-piece-of-cake-on-a-plate-8632861/
+- Burger and fries, by Mustafa Erdağ: https://www.pexels.com/photo/close-up-photo-of-a-burger-and-fries-15388329/
+- Pizza, by Ariel Santos: https://www.pexels.com/photo/pizza-served-in-a-restaurant-16586524/
+- Pasta, by Nadin Sh: https://www.pexels.com/photo/a-plate-of-pasta-with-meat-and-vegetables-on-it-19302580/
+- Shared food spread, by Mike C: https://www.pexels.com/photo/delicious-pizza-and-feast-table-spread-35896422/
+
+Pexels license: https://www.pexels.com/license/

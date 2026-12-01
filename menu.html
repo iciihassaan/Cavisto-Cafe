@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Menu | Cavistro Café — Hafizabad</title>
+  <meta name="description" content="Explore the full Cavistro Café menu — burgers, pizza, pasta, steaks, shakes, desserts and special deals. Vanike Tarar Road, Hafizabad.">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --deepest: #1B2E27;
+      --deep: #24483D;
+      --mid: #B77C58;
+      --lm: #D9C5AE;
+      --pale: #EBDFCC;
+      --bg: #F5EFE5;
+      --white: #fff;
+      --es: #34251F;
+      --tb: #3E3029;
+      --tl: #6B5B50;
+      --card: #fff;
+      --ln: rgba(183, 124, 88, .28);
+      --sh: 0 6px 16px rgba(52, 37, 31, .06);
+      --shm: 0 12px 32px rgba(52, 37, 31, .1);
+      --r: 18px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+    body {
+      background: var(--bg);
+      color: var(--tb);
+      font: 16px/1.6 'DM Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--es);
+      font-weight: 600;
+      letter-spacing: -.01em;
+      line-height: 1.15;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    .container, .w { max-width: 1200px; width: 90%; margin: 0 auto; }
+    .ic {
+      width: 1.1em; height: 1.1em; fill: none; stroke: currentColor;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      flex: none; vertical-align: -.15em;
+    }
+    :focus-visible { outline: 3px solid var(--mid); outline-offset: 2px; }
+    .btn, button, input, select, textarea { font: 600 .92rem 'Manrope', sans-serif; }
+    .btn, button {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 10px; min-height: 44px; padding: 12px 26px; border-radius: 40px;
+      border: 1.5px solid var(--deep); background: var(--deep); color: #fff;
+      cursor: pointer; transition: background .25s, transform .2s, color .25s;
+    }
+    .btn:hover, button:hover { background: var(--deepest); transform: translateY(-2px); }
+    .btn.o, button.o {
+      background: transparent; color: var(--es); border-color: var(--mid);
+    }
+    .btn.o:hover, button.o:hover { background: var(--mid); color: #fff; }
+    .btn.sm, button.sm { min-height: 34px; padding: 5px 14px; font-size: .8rem; }
+    .red { background: #9b2c2c; border-color: #9b2c2c; }
+    button.lnk {
+      background: none; border: 0; padding: 0; min-height: 0;
+      color: var(--deep); font-size: .9rem;
+    }
+    button.lnk:hover { background: none; color: var(--mid); transform: none; }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(255, 255, 255, .85);
+      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 30;
+      border-bottom: 1px solid var(--ln);
+    }
+    .navigation {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0; gap: 16px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--deep); font: 600 1.35rem 'Cormorant Garamond', serif;
+      letter-spacing: .2em;
+    }
+    .logo svg { width: 34px; height: 34px; }
+    .menu { display: flex; align-items: center; gap: 30px; }
+    .menu a {
+      font: 500 .92rem 'Manrope', sans-serif; color: var(--es);
+      transition: color .25s;
+    }
+    .menu a:hover, .menu a.cur { color: var(--mid); }
+    .nav-cta { padding: 10px 24px; min-height: 0; font-size: .85rem; }
+    .menu-icon {
+      display: none; background: none; border: 0; color: var(--es);
+      padding: 6px; min-height: 44px;
+    }
+    .menu-icon .ic { width: 1.5rem; height: 1.5rem; }
+    .menu-icon:hover { background: none; transform: none; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(145deg, var(--pale) 0%, var(--bg) 100%);
+      padding: 76px 0 50px; text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255, 255, 255, .7); padding: 8px 18px;
+      border-radius: 40px; font: 600 .85rem 'Manrope';
+      color: var(--deep); margin-bottom: 24px;
+      border: 1px solid var(--ln);
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6.5vw, 4.2rem);
+      max-width: 820px; margin: 0 auto;
+    }
+    .hero h1 em {
+      font-style: italic; color: var(--mid); display: block; font-weight: 500;
+    }
+    .hero-text {
+      max-width: 600px; margin: 22px auto 0;
+      color: var(--tl); font-size: 1.08rem;
+    }
+
+    /* SECTION */
+    section { scroll-margin-top: 70px; }
+    .sec { padding: 70px 0; }
+    .alt { background: #fff; }
+    .section-tag {
+      display: inline-block; color: var(--mid);
+      font: 700 .78rem 'Manrope'; letter-spacing: 1.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .section-heading {
+      text-align: center; max-width: 640px; margin: 0 auto 44px;
+    }
+    .section-heading h2 {
+      font-size: clamp(2rem, 3.6vw, 2.8rem); margin-bottom: 12px;
+    }
+    .section-heading p { color: var(--tl); }
+
+    /* SEARCH + CHIPS */
+    .controls {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 20px; margin-bottom: 40px;
+    }
+    .search-wrap {
+      position: relative; width: 100%; max-width: 440px;
+    }
+    .search-wrap input {
+      width: 100%; padding: 14px 18px 14px 48px;
+      border-radius: 40px; border: 1px solid var(--ln);
+      background: #fff; color: var(--es);
+      min-height: 50px; font-weight: 500;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .search-wrap input:focus {
+      outline: none; border-color: var(--mid);
+      box-shadow: 0 0 0 3px rgba(183, 124, 88, .18);
+    }
+    .search-wrap svg {
+      position: absolute; left: 18px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--tl); pointer-events: none;
+      width: 1.1rem; height: 1.1rem;
+    }
+    .chips {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      justify-content: center; max-width: 820px;
+    }
+    .chip {
+      background: transparent; color: var(--es);
+      border: 1px solid var(--ln); min-height: 38px;
+      padding: 6px 18px; border-radius: 40px;
+      font-size: .85rem; transition: background .2s, color .2s, border-color .2s;
+    }
+    .chip:hover { background: var(--pale); color: var(--es); }
+    .chip.on { background: var(--deep); color: #fff; border-color: var(--deep); }
+
+    /* MENU GRID */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .menu-card {
+      background: var(--card);
+      border-radius: var(--r);
+      border: 1px solid var(--ln);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: var(--sh);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shm);
+    }
+    .menu-card .im {
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--pale), var(--lm));
+      display: grid; place-items: center;
+      font-size: .85rem; color: var(--tl);
+      position: relative;
+      overflow: hidden;
+    }
+    .menu-card .im img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .4s;
+    }
+    .menu-card:hover .im img { transform: scale(1.04); }
+    .menu-card .b {
+      padding: 20px; display: flex; flex-direction: column;
+      gap: 6px; flex: 1;
+    }
+    .menu-card h3 { font-size: 1.35rem; }
+    .menu-card p { font-size: .9rem; color: var(--tl); }
+    .menu-card .pr {
+      font: 700 .95rem 'Manrope'; color: var(--deep);
+      margin-top: auto; padding-top: 8px;
+    }
+    .tag {
+      display: inline-block; font: 700 .68rem 'Manrope';
+      padding: 3px 10px; border-radius: 99px;
+      background: var(--mid); color: #fff;
+      margin-right: 4px;
+    }
+    .tag.n { background: #777; }
+    .tag.s { background: transparent; border: 1px dashed var(--mid); color: var(--mid); }
+
+    /* NOTE */
+    .note {
+      padding: 14px 18px; border-radius: 14px;
+      background: rgba(183, 124, 88, .15);
+      font-size: .88rem; margin: 0 auto 30px;
+      max-width: 640px; text-align: center;
+    }
+    .note.ok { background: rgba(36, 72, 61, .14); }
+
+    /* EMPTY STATE */
+    .empty {
+      text-align: center; padding: 60px 20px; color: var(--tl);
+    }
+    .empty svg { width: 48px; height: 48px; color: var(--lm); margin: 0 auto 16px; }
+
+    /* CTA */
+    .cta-card {
+      max-width: 820px; margin: 0 auto;
+      background: linear-gradient(145deg, var(--pale), var(--bg));
+      border-radius: 24px; padding: 56px 40px;
+      text-align: center; border: 1px solid var(--ln);
+    }
+    .cta-card h2 {
+      font-size: clamp(2rem, 3.4vw, 2.6rem); margin-bottom: 14px;
+    }
+    .cta-card p {
+      color: var(--tl); max-width: 520px; margin: 0 auto 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--deepest); color: var(--lm);
+      padding: 60px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr .8fr 1fr 1.1fr;
+      gap: 40px; padding-bottom: 44px;
+    }
+    footer .logo { color: #fff; margin-bottom: 14px; }
+    footer .logo svg { stroke: #fff; }
+    footer p { font-size: .9rem; margin-bottom: 14px; }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(217, 197, 174, .12);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--pale);
+    }
+    .footer-social a:hover { background: var(--mid); color: #fff; }
+    .footer-col h4 {
+      color: #fff; font: 600 1rem 'Manrope'; margin-bottom: 16px;
+    }
+    .footer-col li { margin-bottom: 10px; font-size: .9rem; }
+    .footer-col li a:hover { color: #fff; }
+    .fc li { display: flex; gap: 10px; }
+    .fc .ic { color: var(--mid); margin-top: 4px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(217, 197, 174, .15);
+      padding: 20px 0 calc(20px + env(safe-area-inset-bottom, 0px));
+      display: flex; justify-content: space-between; flex-wrap: wrap;
+      gap: 10px; font-size: .85rem;
+    }
+
+    /* FLOAT WHATSAPP */
+    .float-wa {
+      position: fixed;
+      right: max(20px, env(safe-area-inset-right, 0px));
+      bottom: max(20px, env(safe-area-inset-bottom, 0px));
+      width: 56px; height: 56px; padding: 0;
+      background: #25d366; border: 0; border-radius: 50%;
+      color: #fff; font-size: 1.6rem;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, .45);
+      z-index: 25;
+    }
+    .float-wa:hover { background: #25d366; transform: scale(1.06); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .menu {
+        display: none; position: absolute; top: 100%;
+        left: 0; right: 0; background: #fff;
+        flex-direction: column; padding: 20px;
+        gap: 18px; border-bottom: 1px solid var(--ln);
+      }
+      .menu.on { display: flex; }
+      .menu-icon { display: block; }
+      .nav-cta { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero { padding: 56px 0 40px; }
+      .cta-card { padding: 40px 22px; }
+      .menu-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SVG SPRITE -->
+  <svg style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/>
+        <circle cx="12" cy="10" r="2.5"/>
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l3 2"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M8 12l3 3 5-6"/>
+      </symbol>
+      <symbol id="i-bars" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24">
+        <path d="M5 9h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5V9zM16 10h2a2 2 0 010 4h-2M8 3v3M12 3v3"/>
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/>
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20a6 6 0 0112 0M17 11a2.5 2.5 0 100-5M21 20a5 5 0 00-4-4.9"/>
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/>
+      </symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M17.5 6.5h.01"/>
+      </symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24">
+        <path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>
+      </symbol>
+      <symbol id="i-mark" viewBox="0 0 40 40">
+        <path d="M31 9a13 13 0 100 22M9 24c6-5 11 3 18-2" stroke-width="2.4"/>
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M21 21l-4.5-4.5"/>
+      </symbol>
+      <symbol id="i-burger" viewBox="0 0 24 24">
+        <path d="M4 10a8 6 0 0116 0H4zM3 14h18M5 17h14v1a3 3 0 01-3 3H8a3 3 0 01-3-3v-1z"/>
+      </symbol>
+      <symbol id="i-pizza" viewBox="0 0 24 24">
+        <path d="M12 3l9 16H3L12 3zM11 11h.01M13.5 15h.01M9.5 15h.01"/>
+      </symbol>
+      <symbol id="i-fork" viewBox="0 0 24 24">
+        <path d="M7 3v8a2 2 0 004 0V3M9 11v10M17 3c-2 2-3 5-3 8h3v10"/>
+      </symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24">
+        <path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4 0-6 1-9z"/>
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 2L5 14h6l-1 8 8-12h-6l1-8z"/>
+      </symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24">
+        <path d="M3 12V4h8l10 10-8 8L3 12zM7.5 8.5h.01"/>
+      </symbol>
+      <symbol id="i-mug" viewBox="0 0 24 24">
+        <path d="M4 9h12v6a6 6 0 01-6 6H8a4 4 0 01-4-4V9zM16 10h2a2 2 0 010 4h-2"/>
+        <path d="M8 4v3M12 4v3"/>
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24">
+        <path d="M20 4c-8 0-16 4-16 12v4h4c8 0 12-8 12-16zM4 20l8-8"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navigation">
+      <button class="menu-icon" id="bg" aria-label="Open menu" aria-expanded="false">
+        <svg class="ic"><use href="#i-bars"/></svg>
+      </button>
+      <a href="index.html" class="logo" id="nb">
+        <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+          <use href="#i-mark"/>
+        </svg>
+        <span>CAVISTRO</span>
+      </a>
+      <ul class="menu" id="nl">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="our-story.html">Our Story</a></li>
+        <li><a href="menu.html" class="cur">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="Celebration.html">Celebrations</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="menu.html" class="btn nav-cta">Explore Menu</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <svg class="ic"><use href="#i-fork"/></svg>
+        Full Menu
+      </div>
+      <h1>The Cavistro Menu.<br><em>Something for every craving.</em></h1>
+      <p class="hero-text">
+        From hearty burgers and wood-fired pizza to creamy shakes and sweet treats — explore the dishes our guests keep coming back for.
+      </p>
+    </div>
+  </header>
+
+  <!-- NOTE -->
+  <div class="container" style="padding-top: 36px;">
+    <div class="note" id="sn">
+      <strong>Please note:</strong> This is a sample menu. Prices and availability are confirmed by the café. Please ask our team for today's specials.
+    </div>
+  </div>
+
+  <!-- MENU SECTION -->
+  <section class="sec alt" id="menu" style="padding-top: 30px;">
+    <div class="container">
+
+      <!-- CONTROLS -->
+      <div class="controls">
+        <div class="search-wrap">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input id="q" type="search" placeholder="Search dishes, ingredients or categories..." aria-label="Search menu">
+        </div>
+        <p style="text-align:center;margin:0 auto 12px;font-size:.85rem;color:var(--tl);">Sample photos are illustrative previews, not confirmed photos of Cavistro’s actual dishes. Replace before launch.</p><div class="chips" id="mc"></div>
+      </div>
+
+      <!-- GRID -->
+      <div class="menu-grid" id="ml"></div>
+
+      <!-- EMPTY STATE -->
+      <div class="empty" id="empty" style="display:none;">
+        <svg class="ic"><use href="#i-mug"/></svg>
+        <p style="font-size:1.05rem;font-weight:600;color:var(--es);">No dishes match your search.</p>
+        <p>Try a different keyword or pick another category.</p>
+        <button class="btn o sm" id="reset" style="margin-top:18px;">Clear filters</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="sec" id="contact">
+    <div class="container">
+      <div class="cta-card">
+        <h2>Can't decide?</h2>
+        <p>Let us help you pick. Message the café on WhatsApp and we'll recommend something you'll love.</p>
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:26px;">
+          <a class="btn" href="#" target="_blank" rel="noopener">
+            <svg class="ic"><use href="#i-chat"/></svg> Ask on WhatsApp
+          </a>
+          <a class="btn o" href="index.html#menu">
+            <svg class="ic"><use href="#i-heart"/></svg> See Guest Favourites
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo">
+          <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+            <use href="#i-mark"/>
+          </svg>
+          <span>CAVISTRO</span>
+        </a>
+        <p>Good food, good mood, great moments. Vanike Tarar Road, Hafizabad.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg class="ic"><use href="#i-facebook"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="our-story.html">Our Story</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="Celebration.html">Celebrations</a></li>
+          <li><a href="index.html#reserve">Table request</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="fc">
+          <li>
+            <svg class="ic"><use href="#i-pin"/></svg>
+            <span>Vanike Tarar Road, Hafizabad, Punjab 52110</span>
+          </li>
+          <li>
+            <svg class="ic"><use href="#i-phone"/></svg>
+            <a href="tel:+923245557255">0324 5557255</a>
+          </li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Opening Hours</h4>
+        <ul>
+          <li>Hours to be confirmed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="yr"></span> Cavistro Café. All rights reserved.</span>
+      <a href="index.html#admin">Staff login</a>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a class="btn float-wa" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg class="ic"><use href="#i-chat"/></svg>
+  </a>
+
+  <script>
+    /* ---------- DATA ---------- */
+    const CATEGORIES = {
+      'Burgers & Sandwiches': { icon: 'burger', desc: 'Burgers and sandwiches for every appetite.' },
+      'Pizza': { icon: 'pizza', desc: 'Pizza to share with the table.' },
+      'Pasta': { icon: 'fork', desc: 'Pasta dishes, served warm.' },
+      'Steaks': { icon: 'flame', desc: 'Steak dishes for a proper sit-down meal.' },
+      'Fast Food': { icon: 'bolt', desc: 'Quick bites for any time of day.' },
+      'Shakes & Beverages': { icon: 'cup', desc: 'Shakes and drinks to cool down with.' },
+      'Desserts': { icon: 'heart', desc: 'Something sweet to finish.' },
+      'Special Deals': { icon: 'tag', desc: 'Offers and combos from the café.' }
+    };
+
+    const MENU_ITEMS = [
+      {
+        id: 'm1', name: 'Classic Cavistro Burger', category: 'Burgers & Sandwiches',
+        description: 'Beef patty, melted cheddar, crisp lettuce, tomato, house sauce in a toasted brioche bun.',
+        price: 850, available: true, featured: true, bestseller: true, img: 'assets/images/preview-burger.jpg'
+      },
+      {
+        id: 'm2', name: 'Spicy Chicken Sandwich', category: 'Burgers & Sandwiches',
+        description: 'Crispy chicken fillet, jalapeños, sriracha mayo, pickles and fresh lettuce.',
+        price: 780, available: true, featured: false, bestseller: false, img: 'assets/images/preview-burger.jpg'
+      },
+      {
+        id: 'm3', name: 'Grilled Club Sandwich', category: 'Burgers & Sandwiches',
+        description: 'Triple-decker with grilled chicken, bacon, egg, tomato and mayo. Served with fries.',
+        price: 920, available: true, featured: false, bestseller: false, img: 'assets/images/preview-burger.jpg'
+      },
+      {
+        id: 'm4', name: 'Margherita Pizza', category: 'Pizza',
+        description: 'Classic tomato base, fresh mozzarella, basil leaves and a drizzle of olive oil.',
+        price: 1100, available: true, featured: true, bestseller: false, img: 'assets/images/preview-pizza.jpg'
+      },
+      {
+        id: 'm5', name: 'Chicken Tikka Pizza', category: 'Pizza',
+        description: 'Tandoori chicken, red onion, capsicum, mozzarella and our signature tikka sauce.',
+        price: 1350, available: true, featured: false, bestseller: true, img: 'assets/images/preview-pizza.jpg'
+      },
+      {
+        id: 'm6', name: 'Pepperoni Feast', category: 'Pizza',
+        description: 'Loaded with spicy pepperoni, mozzarella and tomato sauce on a hand-stretched base.',
+        price: 1450, available: true, featured: false, bestseller: false, img: 'assets/images/preview-pizza.jpg'
+      },
+      {
+        id: 'm7', name: 'Creamy Alfredo Pasta', category: 'Pasta',
+        description: 'Fettuccine in a rich parmesan cream sauce with grilled chicken and mushrooms.',
+        price: 1150, available: true, featured: true, bestseller: true, img: 'assets/images/preview-pasta.jpg'
+      },
+      {
+        id: 'm8', name: 'Spicy Arrabbiata', category: 'Pasta',
+        description: 'Penne in a fiery tomato and garlic sauce with a hint of chilli flakes.',
+        price: 980, available: true, featured: false, bestseller: false, img: 'assets/images/preview-pasta.jpg'
+      },
+      {
+        id: 'm9', name: 'Baked Mac & Cheese', category: 'Pasta',
+        description: 'Macaroni baked with three cheeses, topped with a golden breadcrumb crust.',
+        price: 1050, available: true, featured: false, bestseller: false, img: 'assets/images/preview-pasta.jpg'
+      },
+      {
+        id: 'm10', name: 'Ribeye Steak', category: 'Steaks',
+        description: '250g ribeye, grilled to your liking, served with peppercorn sauce and seasonal vegetables.',
+        price: 2200, available: true, featured: true, bestseller: false, img: null
+      },
+      {
+        id: 'm11', name: 'Chicken Steak', category: 'Steaks',
+        description: 'Tender chicken breast, pan-seared with lemon butter, served with mashed potatoes.',
+        price: 1600, available: true, featured: false, bestseller: false, img: null
+      },
+      {
+        id: 'm12', name: 'Loaded Fries', category: 'Fast Food',
+        description: 'Crispy fries topped with melted cheese, jalapeños, chicken and a drizzle of garlic mayo.',
+        price: 650, available: true, featured: true, bestseller: true, img: 'assets/images/preview-burger.jpg'
+      },
+      {
+        id: 'm13', name: 'Crispy Chicken Wings', category: 'Fast Food',
+        description: 'Six wings tossed in your choice of buffalo or honey mustard sauce.',
+        price: 720, available: true, featured: false, bestseller: false, img: 'assets/images/preview-burger.jpg'
+      },
+      {
+        id: 'm14', name: 'Veggie Spring Rolls', category: 'Fast Food',
+        description: 'Crispy rolls filled with seasoned vegetables, served with sweet chilli dip.',
+        price: 550, available: true, featured: false, bestseller: false, img: 'assets/images/preview-burger.jpg'
+      },
+      {
+        id: 'm15', name: 'Chocolate Fudge Shake', category: 'Shakes & Beverages',
+        description: 'Rich chocolate ice cream blended with fudge sauce, topped with whipped cream.',
+        price: 620, available: true, featured: true, bestseller: true, img: 'assets/images/preview-coffee-dessert.jpg'
+      },
+      {
+        id: 'm16', name: 'Mango Lassi', category: 'Shakes & Beverages',
+        description: 'Traditional yogurt drink with fresh mango pulp and a pinch of cardamom.',
+        price: 480, available: true, featured: false, bestseller: false, img: 'assets/images/preview-coffee-dessert.jpg'
+      },
+      {
+        id: 'm17', name: 'Fresh Mint Lemonade', category: 'Shakes & Beverages',
+        description: 'Freshly squeezed lemons, mint leaves and a touch of sugar. Served over ice.',
+        price: 380, available: true, featured: false, bestseller: false, img: 'assets/images/preview-coffee-dessert.jpg'
+      },
+      {
+        id: 'm18', name: 'Chocolate Lava Cake', category: 'Desserts',
+        description: 'Warm chocolate cake with a molten centre, served with vanilla ice cream.',
+        price: 750, available: true, featured: true, bestseller: true, img: 'assets/images/preview-coffee-dessert.jpg'
+      },
+      {
+        id: 'm19', name: 'Cheesecake', category: 'Desserts',
+        description: 'Classic baked cheesecake on a buttery biscuit base, topped with berry compote.',
+        price: 680, available: true, featured: false, bestseller: false, img: 'assets/images/preview-coffee-dessert.jpg'
+      },
+      {
+        id: 'm20', name: 'Gulab Jamun (2 pcs)', category: 'Desserts',
+        description: 'Soft, warm dumplings in sugar syrup, served with a sprinkle of pistachio.',
+        price: 350, available: true, featured: false, bestseller: false, img: 'assets/images/preview-coffee-dessert.jpg'
+      },
+      {
+        id: 'm21', name: 'Family Pizza Combo', category: 'Special Deals',
+        description: 'Large pizza + 4 drinks + garlic bread. Perfect for sharing.',
+        price: 2400, available: true, featured: true, bestseller: false, img: 'assets/images/preview-food-spread.jpg'
+      },
+      {
+        id: 'm22', name: 'Burger & Shake Meal', category: 'Special Deals',
+        description: 'Any burger + fries + a classic shake. The perfect quick meal.',
+        price: 1350, available: true, featured: false, bestseller: false, img: 'assets/images/preview-food-spread.jpg'
+      }
+    ];
+
+    /* ---------- STATE ---------- */
+    let activeCategory = 'All';
+    let searchQuery = '';
+
+    /* ---------- HELPERS ---------- */
+    const $ = s => document.querySelector(s);
+    const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+    const price = p => p ? 'PKR ' + Number(p).toLocaleString() : 'Price to be confirmed';
+
+    /* ---------- RENDER CHIPS ---------- */
+    function renderChips() {
+      const el = $('#mc');
+      const cats = ['All', ...Object.keys(CATEGORIES)];
+      el.innerHTML = cats.map(c =>
+        `<button class="chip ${c === activeCategory ? 'on' : ''}" data-cat="${E(c)}">${E(c)}</button>`
+      ).join('');
+    }
+
+    /* ---------- RENDER MENU ---------- */
+    function renderMenu() {
+      const q = searchQuery.toLowerCase().trim();
+      let items = MENU_ITEMS;
+
+      if (activeCategory !== 'All') {
+        items = items.filter(i => i.category === activeCategory);
+      }
+      if (q) {
+        items = items.filter(i =>
+          i.name.toLowerCase().includes(q) ||
+          i.description.toLowerCase().includes(q) ||
+          i.category.toLowerCase().includes(q)
+        );
+      }
+
+      const grid = $('#ml');
+      const empty = $('#empty');
+
+      if (!items.length) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      grid.innerHTML = items.map(item => {
+        const imgContent = item.img
+          ? `<img src="${item.img}" alt="${E(item.name)}" loading="lazy">`
+          : `<span style="font-size:.85rem;color:var(--tl);">Photo coming soon</span>`;
+        return `
+          <article class="menu-card">
+            <div class="im">${imgContent}</div>
+            <div class="b">
+              <div>
+                ${item.bestseller ? '<span class="tag">Bestseller</span>' : ''}
+                ${!item.available ? '<span class="tag n">Unavailable</span>' : ''}
+              </div>
+              <h3>${E(item.name)}</h3>
+              <p>${E(item.description)}</p>
+              <span class="pr">${price(item.price)}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* ---------- EVENTS ---------- */
+    function initEvents() {
+      // Mobile nav
+      const bg = document.getElementById('bg');
+      const nl = document.getElementById('nl');
+      bg.addEventListener('click', () => {
+        const open = nl.classList.toggle('on');
+        bg.setAttribute('aria-expanded', open);
+      });
+      nl.addEventListener('click', (e) => {
+        if (e.target.closest('a')) nl.classList.remove('on');
+      });
+
+      // Chips
+      document.getElementById('mc').addEventListener('click', (e) => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        activeCategory = btn.dataset.cat;
+        renderChips();
+        renderMenu();
+      });
+
+      // Search
+      document.getElementById('q').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderMenu();
+      });
+
+      // Reset filters
+      document.getElementById('reset').addEventListener('click', () => {
+        activeCategory = 'All';
+        searchQuery = '';
+        document.getElementById('q').value = '';
+        renderChips();
+        renderMenu();
+      });
+
+      // Year
+      document.getElementById('yr').textContent = new Date().getFullYear();
+
+      // WhatsApp links
+      const waLink = 'https://wa.me/923245557255?text=' + encodeURIComponent('Hello Cavistro, I would like to ask about the menu.');
+      document.querySelectorAll('.float-wa, a[href="#"]').forEach(el => {
+        if (el.classList.contains('float-wa') || el.textContent.trim().includes('WhatsApp')) {
+          el.href = waLink;
+        }
+      });
+    }
+
+    /* ---------- INIT ---------- */
+    renderChips();
+    renderMenu();
+    initEvents();
+  </script>
+</body>
+</html>
